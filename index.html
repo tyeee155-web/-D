@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เกมเรียงคำ 💖</title>
+
+<style>
+  body {
+    background: #ffd6e7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+    margin: 0;
+  }
+
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  button {
+    margin: 5px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>🎮 เรียงคำให้ถูก!</h1>
+  <p>กดเรียงคำให้ถูกต้องนะ 👇</p>
+
+  <div id="words"></div>
+
+  <p id="result"></p>
+</div>
+
+<script>
+let correct = ["รัก", "ข้าว", "มาก", "น้า🥰"];
+let shuffled = ["มาก", "รัก", "น้า🥰", "ข้าว"]; // สลับคำ
+
+let user = [];
+
+function renderWords() {
+  let container = document.getElementById("words");
+  container.innerHTML = "";
+
+  shuffled.forEach(word => {
+    let btn = document.createElement("button");
+    btn.innerText = word;
+    btn.onclick = () => selectWord(word);
+    container.appendChild(btn);
+  });
+}
+
+function selectWord(word) {
+  user.push(word);
+
+  if (user.length === correct.length) {
+    checkAnswer();
+  }
+}
+
+function checkAnswer() {
+  if (JSON.stringify(user) === JSON.stringify(correct)) {
+    window.location.href = "win.html";
+  } else {
+    document.getElementById("result").innerText = "❌ ลองใหม่อีกครั้ง!";
+    user = [];
+  }
+}
+
+renderWords();
+</script>
+
+</body>
+</html>
